@@ -1,0 +1,113 @@
+//KFC order scheduler using Queue
+
+package collection_framework;
+
+import java.util.*;
+
+public class PrinterTaskScheduler {
+
+    static class Task {
+        int taskId;
+        int printerId;
+        int pages;
+
+        Task(int taskId, int printerId, int pages) {
+            this.taskId = taskId;
+            this.printerId = printerId;
+            this.pages = pages;
+        }
+
+        public String toString() {
+            return "Task ID: " + taskId +
+                   ", Printer ID: " + printerId +
+                   ", Pages: " + pages;
+        }
+    }
+
+    static Queue<Task> queue = new LinkedList<>();
+    static Scanner sc = new Scanner(System.in);
+    static int taskId = 1;
+
+    public static void main(String[] args) {
+
+        while (true) {
+            System.out.println("\n1. Add Print Task");
+            System.out.println("2. Print Task");
+            System.out.println("3. Cancel Task");
+            System.out.println("4. Display Tasks");
+            System.out.println("5. Exit");
+            System.out.print("Enter choice: ");
+
+            int choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter Printer ID: ");
+                    int printerId = sc.nextInt();
+
+                    System.out.print("Enter Pages: ");
+                    int pages = sc.nextInt();
+
+                    queue.add(new Task(taskId++, printerId, pages));
+                    System.out.println("Task added successfully.");
+                    break;
+
+                case 2:
+                    if (queue.isEmpty()) {
+                        System.out.println("No tasks available.");
+                    } else {
+                        Task t = queue.poll();
+                        System.out.println("Printing Task ID: " + t.taskId);
+                        System.out.println("Printer ID: " + t.printerId);
+                        System.out.println("Pages: " + t.pages);
+                    }
+                    break;
+
+                case 3:
+                    if (queue.isEmpty()) {
+                        System.out.println("No tasks available.");
+                    } else {
+                        System.out.print("Enter Task ID to cancel: ");
+                        int id = sc.nextInt();
+
+                        boolean found = false;
+
+                        Iterator<Task> it = queue.iterator();
+
+                        while (it.hasNext()) {
+                            Task t = it.next();
+
+                            if (t.taskId == id) {
+                                it.remove();
+                                found = true;
+                                System.out.println("Task cancelled.");
+                                break;
+                            }
+                        }
+
+                        if (!found)
+                            System.out.println("Task not found.");
+                    }
+                    break;
+
+                case 4:
+                    if (queue.isEmpty()) {
+                        System.out.println("No tasks available.");
+                    } else {
+                        for (Task t : queue)
+                            System.out.println(t);
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("Program ended.");
+                    return;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        }
+    }
+}
+```
